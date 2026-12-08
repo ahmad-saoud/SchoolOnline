@@ -21,14 +21,14 @@ public class StudentTest {
     
     @BeforeEach
     public void setUp() {
-        student = new Student("STU001", "John Doe", "john@school.edu");
+        student = new Student("STU001", "John Doe", 22, "john@school.edu");
     }
     
     @Test
     @DisplayName("Should create student with valid data")
     public void testStudentCreation() {
         assertNotNull(student);
-        assertEquals("STU001", student.getStudentId());
+        assertEquals("STU001", student.getID());
         assertEquals("John Doe", student.getName());
         assertEquals("john@school.edu", student.getEmail());
         assertEquals(0.0, student.getGpa());
@@ -39,7 +39,7 @@ public class StudentTest {
     public void testEmailValidation() {
         assertTrue(student.isValidEmail());
         
-        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email");
+        Student invalidStudent = new Student("STU002", "Jane Doe", 22,"invalid-email");
         assertFalse(invalidStudent.isValidEmail());
     }
     
@@ -88,8 +88,8 @@ public class StudentTest {
     @Test
     @DisplayName("Should compare students by ID")
     public void testEqualsAndHashCode() {
-        Student student2 = new Student("STU001", "Different Name", "different@school.edu");
-        Student student3 = new Student("STU002", "John Doe", "john@school.edu");
+        Student student2 = new Student("STU001", "Different Name",22, "different@school.edu");
+        Student student3 = new Student("STU002", "John Doe",22, "john@school.edu");
         
         assertEquals(student, student2);
         assertNotEquals(student, student3);

@@ -73,7 +73,7 @@ public class StudentRegistry {
             throw new IllegalArgumentException("Invalid email format");
         }
         students.add(student);
-        studentMap.put(student.getStudentId(), student);
+        studentMap.put(student.getID(), student);
     }
     /**
      * to find student by GPA range given by min and max 
