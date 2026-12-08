@@ -24,13 +24,21 @@ public class StudentRegistry {
         this.studentMap = new HashMap<>();
         this.courses = new ArrayList<>() ; 
     }
-
+    /**
+     * to add new course to the courses list 
+     * @param course
+     */
     public void addCourse(Course course){
         if(course == null ){
             throw new IllegalArgumentException("You must enter a course") ;
         }
         courses.add(course);
     }
+    /**
+     * to remove course from the course list by its id 
+     * @param courseID
+     * @return boolean 
+     */
     public boolean removeCourse(String courseID){
         for (Course course : courses){
             if(courseID.equals(course.getCourseID())){
@@ -40,7 +48,9 @@ public class StudentRegistry {
         }
         return false ; 
     }
-
+    /**
+     * to desplay all courses 
+     */
     public void displayAllCourses(){
         if(courses.isEmpty())
             System.out.println("There is no Courses to display");
@@ -65,7 +75,12 @@ public class StudentRegistry {
         students.add(student);
         studentMap.put(student.getStudentId(), student);
     }
-    
+    /**
+     * to find student by GPA range given by min and max 
+     * @param min
+     * @param max
+     * @return
+     */
     public List<Student> findStudentsByGPARange(double min , double max){
         return students.stream().filter(s->s.getGpa()>=min).filter(s->s.getGpa() <= max ).collect(Collectors.toList());
     }
