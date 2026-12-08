@@ -66,15 +66,12 @@ public class StudentRegistry {
         studentMap.put(student.getStudentId(), student);
     }
     
-    // public List<Student> findStudentsByGPARange(double min , double max){
-    //     ArrayList<Student> result = new ArrayList<>() ; 
-    //     for (Student student : students) {
-    //         if(student.getGpa() >= min && student.getGpa() <= max )
-    //             result.add(student);
-    //     }
-
-    //     return result ; 
-    // }
+    public List<Student> findStudentsByGPARange(double min , double max){
+        return students.stream().filter(s->s.getGpa()>=min).filter(s->s.getGpa() <= max ).collect(Collectors.toList());
+    }
+    public List<Student> findStudentsByEmailDomain(String domain){
+        return students.stream().filter(s -> s.getEmail().split("@")[1].equals(domain)).collect(Collectors.toList());
+    }
     /**
      * Remove a student by ID
      */
