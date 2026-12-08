@@ -114,6 +114,7 @@ Total students: 3
 
 **Total: 23 unit tests**
 
+
 ## Exercises for Students
 
 1. **Add a Course class** with properties: courseId, courseName, credits

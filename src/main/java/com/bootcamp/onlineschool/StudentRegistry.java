@@ -1,5 +1,6 @@
 package com.bootcamp.onlineschool;
 
+import com.bootcamp.onlineschool.model.Course;
 import com.bootcamp.onlineschool.model.Student;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -15,10 +16,37 @@ import java.util.stream.Collectors;
 public class StudentRegistry {
     private List<Student> students;
     private Map<String, Student> studentMap;
+    private List<Course> courses ; 
+    
     
     public StudentRegistry() {
         this.students = new ArrayList<>();
         this.studentMap = new HashMap<>();
+        this.courses = new ArrayList<>() ; 
+    }
+
+    public void addCourse(Course course){
+        if(course == null ){
+            throw new IllegalArgumentException("You must enter a course") ;
+        }
+        courses.add(course);
+    }
+    public boolean removeCourse(String courseID){
+        for (Course course : courses){
+            if(courseID.equals(course.getCourseID())){
+                courses.remove(course);
+                return true ;
+            }
+        }
+        return false ; 
+    }
+
+    public void displayAllCourses(){
+        if(courses.isEmpty())
+            System.out.println("There is no Courses to display");
+        for (Course course : courses) {
+            System.out.println(course.toString());
+        }
     }
     
     /**
@@ -31,10 +59,22 @@ public class StudentRegistry {
         if (!student.isValidEmail()) {
             throw new IllegalArgumentException("Invalid email format");
         }
+        if(!student.isValidAge()){
+            throw new IllegalArgumentException("Invalid email format");
+        }
         students.add(student);
         studentMap.put(student.getStudentId(), student);
     }
     
+    // public List<Student> findStudentsByGPARange(double min , double max){
+    //     ArrayList<Student> result = new ArrayList<>() ; 
+    //     for (Student student : students) {
+    //         if(student.getGpa() >= min && student.getGpa() <= max )
+    //             result.add(student);
+    //     }
+
+    //     return result ; 
+    // }
     /**
      * Remove a student by ID
      */
@@ -106,6 +146,18 @@ public class StudentRegistry {
      */
     public int getStudentCount() {
         return students.size();
+    }
+    public Student findStudentByEmail(String email){
+        Student res = null ;
+        for (Student student : students) {
+           if(student.getEmail().equals(email)){
+               res = student ; 
+               break ; 
+           }
+            
+        }
+
+        return res; 
     }
     
     /**
