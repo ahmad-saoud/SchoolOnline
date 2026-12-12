@@ -11,23 +11,25 @@ public class Teacher extends User {
         this.department = department ; 
         this.coursesTaught = new ArrayList<>() ;
     }
+
+    
     /**
      * to give a teacher new course to teach 
      * @param course
-     */
-    public void assignCourse(Course course){
-        this.coursesTaught.add(course);
+    */
+   public void assignCourse(Course course){
+       this.coursesTaught.add(course);
     }
     /**
      * to remove  a course from the teacher's taught course list
      * @param name
      * @return
-     */
-    public boolean removeCourse(String name ){
-        for (Course course : coursesTaught) {
-            if(course.getName().equals(name)){
-                coursesTaught.remove(course);
-                return true ; 
+    */
+   public boolean removeCourse(String name ){
+       for (Course course : coursesTaught) {
+           if(course.getName().equals(name)){
+               coursesTaught.remove(course);
+               return true ; 
             }
         }
         return false ;
@@ -35,8 +37,11 @@ public class Teacher extends User {
     public List<Course> getCoursesTaught(){
         return List.copyOf(this.coursesTaught);
     }
-
-
+    
+    public String getDepartment(){
+        return this.department ; 
+    }
+    
     public String getRole(){
         return "Teacher";
     }

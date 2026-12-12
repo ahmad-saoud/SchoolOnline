@@ -16,49 +16,53 @@ import java.util.stream.Collectors;
 public class StudentRegistry {
     private List<Student> students;
     private Map<String, Student> studentMap;
-    private List<Course> courses ; 
-    
-    
+    private List<Course> courses;
+
     public StudentRegistry() {
         this.students = new ArrayList<>();
         this.studentMap = new HashMap<>();
-        this.courses = new ArrayList<>() ; 
+        this.courses = new ArrayList<>();
     }
+
     /**
-     * to add new course to the courses list 
+     * to add new course to the courses list
+     * 
      * @param course
      */
-    public void addCourse(Course course){
-        if(course == null ){
-            throw new IllegalArgumentException("You must enter a course") ;
+    public void addCourse(Course course) {
+        if (course == null) {
+            throw new IllegalArgumentException("You must enter a course");
         }
         courses.add(course);
     }
+
     /**
-     * to remove course from the course list by its id 
+     * to remove course from the course list by its id
+     * 
      * @param courseID
-     * @return boolean 
+     * @return boolean
      */
-    public boolean removeCourse(String courseID){
-        for (Course course : courses){
-            if(courseID.equals(course.getCourseID())){
+    public boolean removeCourse(String courseID) {
+        for (Course course : courses) {
+            if (courseID.equals(course.getCourseID())) {
                 courses.remove(course);
-                return true ;
+                return true;
             }
         }
-        return false ; 
+        return false;
     }
+
     /**
-     * to desplay all courses 
+     * to desplay all courses
      */
-    public void displayAllCourses(){
-        if(courses.isEmpty())
+    public void displayAllCourses() {
+        if (courses.isEmpty())
             System.out.println("There is no Courses to display");
         for (Course course : courses) {
             System.out.println(course.toString());
         }
     }
-    
+
     /**
      * Add a student to the registry
      */
@@ -69,24 +73,39 @@ public class StudentRegistry {
         if (!student.isValidEmail()) {
             throw new IllegalArgumentException("Invalid email format");
         }
-        if(!student.isValidAge()){
+        if (!student.isValidAge()) {
             throw new IllegalArgumentException("Invalid email format");
         }
         students.add(student);
         studentMap.put(student.getID(), student);
     }
+
     /**
-     * to find student by GPA range given by min and max 
+     * to find student by GPA range given by min and max
+     * 
      * @param min
      * @param max
      * @return
      */
-    public List<Student> findStudentsByGPARange(double min , double max){
-        return students.stream().filter(s->s.getGpa()>=min).filter(s->s.getGpa() <= max ).collect(Collectors.toList());
+    public List<Student> findStudentsByGPARange(double min, double max) {
+        if (min< 0 || max <0 || min > 4.0 || max > 4.0 )
+            throw new IllegalArgumentException();
+
+        return students.stream().filter(s -> s.getGpa() >= min).filter(s -> s.getGpa() <= max)
+                .collect(Collectors.toList());
     }
-    public List<Student> findStudentsByEmailDomain(String domain){
-        return students.stream().filter(s -> s.getEmail().split("@")[1].equals(domain)).collect(Collectors.toList());
+
+    /**
+     * find students using their emails' domain 
+     * @param domain
+     * @return
+     */
+    public List<Student> findStudentsByEmailDomain(String domain) {
+        if(domain == null )
+            throw new IllegalArgumentException() ; 
+        return students.stream().filter(s -> s.getEmail().split("@")[1].equalsIgnoreCase(domain)).collect(Collectors.toList());
     }
+
     /**
      * Remove a student by ID
      */
@@ -98,14 +117,14 @@ public class StudentRegistry {
         }
         return false;
     }
-    
+
     /**
      * Find a student by ID
      */
     public Student findStudentById(String studentId) {
         return studentMap.get(studentId);
     }
-    
+
     /**
      * Find students by name (partial match)
      */
@@ -114,7 +133,7 @@ public class StudentRegistry {
                 .filter(s -> s.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get all students sorted by name
      */
@@ -123,7 +142,7 @@ public class StudentRegistry {
                 .sorted(Comparator.comparing(Student::getName))
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get all students sorted by GPA (descending)
      */
@@ -132,7 +151,7 @@ public class StudentRegistry {
                 .sorted(Comparator.comparingDouble(Student::getGpa).reversed())
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get students with GPA above threshold
      */
@@ -141,7 +160,7 @@ public class StudentRegistry {
                 .filter(s -> s.getGpa() >= threshold)
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Display all students
      */
@@ -152,17 +171,24 @@ public class StudentRegistry {
         }
         students.forEach(System.out::println);
     }
-    
+
     /**
      * Get total number of students
      */
     public int getStudentCount() {
         return students.size();
     }
+    /**
+     * find students using their email address 
+     * @param email
+     * @return
+     */
     public Student findStudentByEmail(String email){
+        if(email == null )
+            throw new IllegalArgumentException();
         Student res = null ;
         for (Student student : students) {
-           if(student.getEmail().equals(email)){
+           if(student.getEmail().equalsIgnoreCase(email)){
                res = student ; 
                break ; 
            }

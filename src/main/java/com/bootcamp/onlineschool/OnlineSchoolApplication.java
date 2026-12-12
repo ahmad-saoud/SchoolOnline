@@ -1,6 +1,5 @@
 package com.bootcamp.onlineschool;
 
-import com.bootcamp.onlineschool.model.Course;
 import com.bootcamp.onlineschool.model.Student;
 
 /**

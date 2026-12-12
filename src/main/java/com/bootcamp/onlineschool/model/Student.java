@@ -1,5 +1,6 @@
 package com.bootcamp.onlineschool.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -23,6 +24,7 @@ public class Student extends User{
         this.age = age ; 
         this.email = email;
         this.gpa = 0.0;
+        this.enrolledCourses = new ArrayList<>();
     }
 
     // Constructor with all fields
@@ -32,6 +34,7 @@ public class Student extends User{
         this.age = age ; 
         this.email = email;
         this.gpa = gpa;
+        this.enrolledCourses = new ArrayList<>();
     }
 
     public double getGpa() {
@@ -49,9 +52,11 @@ public class Student extends User{
             throw new IllegalArgumentException("GPA must be between 0.0 and 4.0");
         }
     }
-    public void setAge(int age){
-        if(age>=16 && age <= 100 )
+    public boolean setAge(int age){
+        if(age>=16 && age <= 100 ){
             this.age = age  ;
+            return true ; 
+        }
         throw new IllegalArgumentException("age must be between 16 and 100 ");
     }
     
@@ -71,14 +76,23 @@ public class Student extends User{
      * to enroll student in a new course 
      * @param course
      */
-    public void enrollInCourse(Course course){
+    public boolean enrollInCourse(Course course){
+        if(course == null )
+            throw new IllegalArgumentException();
+        for(Course c : enrolledCourses){
+            if(c.equals(course))
+                return false ;
+        }
         this.enrolledCourses.add(course);
+        return true ; 
     }
     /**
      * to drop course from student's courses 
      * @param courseID
      */
-    public void dropCourse(String courseID){
+    public boolean dropCourse(String courseID){
+        if(courseID == null )
+            throw new IllegalArgumentException();
         Course target = null ; 
         for (Course course : enrolledCourses) {
             if(course.getCourseID().equals(courseID)){
@@ -86,7 +100,11 @@ public class Student extends User{
                 break ;
             }
         }
+        if(target == null )
+            return false ; 
+
         enrolledCourses.remove(target);
+        return true;
     }
     /**
      * to get the studen's courses 
@@ -100,6 +118,7 @@ public class Student extends User{
      * @return
      */
     public int getTotalCredits(){
+        
         int totalCredits = 0 ; 
         for (Course course : enrolledCourses) {
             totalCredits += course.getCredits() ; 
@@ -112,8 +131,10 @@ public class Student extends User{
      * @return
      */
     public double calculateGPA(Map<Course, String> grades){
+        if(grades == null )
+            throw new IllegalArgumentException();
         double result  = 0.0  ; 
-        int c =  1 ; 
+        int c =  0 ; 
         for (Map.Entry<Course,String> entry : grades.entrySet()) {
             result += switch(entry.getValue()){
                 case "A" -> 4.0 ; 
@@ -125,6 +146,8 @@ public class Student extends User{
             };
             c++ ; 
         }
+        if(c == 0 )
+            return 0 ; 
         this.gpa = result/c ; 
         return result/c ; 
     }
