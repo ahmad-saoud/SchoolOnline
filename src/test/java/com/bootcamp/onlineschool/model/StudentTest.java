@@ -24,7 +24,6 @@ public class StudentTest {
     private Course course;
     private Course course2;
     private Course course3;
-    private Course course4;
 
     @BeforeEach
     public void setUp() {
@@ -32,7 +31,6 @@ public class StudentTest {
         course = new Course("COURSE1", "CS50", 50);
         course2 = new Course("COURSE2", "AI", 20);
         course3 = new Course("COURSE3", "SE", 80);
-        course4 = new Course("COURSE4", "Any", 40);
     }
 
     @Test
@@ -75,14 +73,12 @@ public class StudentTest {
         grades.put(course3, "C");
         assertEquals(3, student.calculateGPA(grades));
 
-        assertThrows(IllegalArgumentException.class, ()->student.calculateGPA(null));
+        assertThrows(IllegalArgumentException.class, () -> student.calculateGPA(null));
 
         grades.put(course, "G");
-        assertThrows(IllegalArgumentException.class, ()->student.calculateGPA(grades));
+        assertThrows(IllegalArgumentException.class, () -> student.calculateGPA(grades));
 
-        
         assertEquals(0, student.calculateGPA(new HashMap<>()));
-
 
     }
 

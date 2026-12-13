@@ -7,6 +7,12 @@ public abstract class User {
     protected String name ; 
     protected String email ;
 
+    public User(String id , String name , String email ){
+        this.id = id  ;
+        this.name = name ; 
+        this.email = email ; 
+    }
+
     public abstract String getRole();
     public String getID(){
         return this.id ; 
@@ -29,7 +35,7 @@ public abstract class User {
 
     @Override 
     public String toString(){
-        return "id: " + this.id + "\t" +
+        return  "id: " + this.id + "\t" +
                 "name: " + this.name + "\t" +
                 "email: " + this.email +"\t" ; 
     }

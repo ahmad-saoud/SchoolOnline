@@ -19,20 +19,16 @@ public class Student extends User{
     
     // Constructor with required fields
     public Student(String studentId, String name,int age, String email) {
-        this.id = studentId;
-        this.name = name;
+        super(studentId , name , email );
         this.age = age ; 
-        this.email = email;
         this.gpa = 0.0;
         this.enrolledCourses = new ArrayList<>();
     }
 
     // Constructor with all fields
     public Student(String studentId, String name,int age, String email, double gpa) {
-        this.id = studentId;
-        this.name = name;
+        super(studentId , name , email );
         this.age = age ; 
-        this.email = email;
         this.gpa = gpa;
         this.enrolledCourses = new ArrayList<>();
     }
@@ -70,7 +66,7 @@ public class Student extends User{
     }
 
     public boolean isValidAge(){
-        return age >= 16 && age <= 100 ; 
+        return this.age >= 16 && this.age <= 100 ; 
     }
     /**
      * to enroll student in a new course 

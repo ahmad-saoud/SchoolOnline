@@ -74,7 +74,7 @@ public class StudentRegistry {
             throw new IllegalArgumentException("Invalid email format");
         }
         if (!student.isValidAge()) {
-            throw new IllegalArgumentException("Invalid email format");
+            throw new IllegalArgumentException("Invalid age");
         }
         students.add(student);
         studentMap.put(student.getID(), student);

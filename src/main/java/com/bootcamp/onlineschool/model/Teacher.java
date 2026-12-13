@@ -7,7 +7,8 @@ public class Teacher extends User {
     private String department ; 
     private List<Course> coursesTaught ; 
 
-    public Teacher(String department){
+    public Teacher(String teacherId , String name , String email, String department){
+        super(teacherId , name , email );
         this.department = department ; 
         this.coursesTaught = new ArrayList<>() ;
     }
@@ -44,5 +45,12 @@ public class Teacher extends User {
     
     public String getRole(){
         return "Teacher";
+    }
+
+    @Override
+    public String toString(){
+        return "Teacher: " + getName() + "\n"+
+                "Email: " + getEmail() + "\n" +
+                "Department: " + getDepartment() +"\n";
     }
 }
