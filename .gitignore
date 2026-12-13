@@ -106,18 +106,17 @@ logs/
 .Trashes
 ehthumbs.db
 Thumbs.db
-# Operating system files 
+# Operating system files
 .DS_Store
 Thumbs.db
 
-# Editor and IDE settings 
+# Editor and IDE settings
 .vscode/
 .idea/
-# Temporary and log files 
+# Temporary and log files
 *.log
 *.tmp
 
-# Environment variables and local secrets 
+# Environment variables and local secrets
 .env
 .env.local
-
