@@ -25,6 +25,59 @@ public class StudentRegistry {
     }
 
     /**
+     * to get the gpa distribution
+     * @return
+     */
+    public Map<String, Integer> getGPADistribution() {
+        Map<String, Integer> result = new HashMap<>() ;
+        long a = students.stream()
+                .filter((s) -> (s.getGpa() >= 3.7 && s.getGpa() <= 4))
+                .count();
+        result.put("A", (int)a);
+
+        long b = students.stream()
+                .filter((s) -> (s.getGpa() >= 2.7 && s.getGpa() <= 3.69))
+                .count();
+        result.put("B", (int)b);
+        long c = students.stream()
+                .filter((s) -> (s.getGpa() >= 1.7 && s.getGpa() <= 2.69))
+                .count();
+        result.put("C", (int)c);
+        long d = students.stream()
+                .filter((s) -> (s.getGpa() >= 1.0 && s.getGpa() <= 1.69))
+                .count();
+        result.put("D", (int)d);
+        long f = students.stream()
+                .filter((s) -> (s.getGpa() >= 0.0 && s.getGpa() <= 0.99))
+                .count();
+        result.put("F", (int)f);
+        return result ; 
+    }
+
+    /**
+     * get top n students filtered by their GPA
+     * @param n
+     * @return
+     */
+    public List<Student> getTopStudents(int n ){
+        if(n<0 || n > students.size())
+            throw new IllegalArgumentException("not a valid number of students");
+        return students.stream()
+                .sorted(Comparator.comparingDouble(Student::getGpa).reversed()).limit(n).toList();
+    }
+
+    /**
+     * to get students above percentile 
+     * @param percentile
+     * @return
+     */
+    public List<Student> getStudentsByFPAPercentile(double percentile ){
+        if(percentile > 100 || percentile < 0 )
+            throw new IllegalArgumentException("Not a valid percentile");
+        return students.stream().filter(s->s.getGpa()*25 > percentile).toList();
+    }
+
+    /**
      * to add new course to the courses list
      * 
      * @param course
@@ -88,7 +141,7 @@ public class StudentRegistry {
      * @return
      */
     public List<Student> findStudentsByGPARange(double min, double max) {
-        if (min< 0 || max <0 || min > 4.0 || max > 4.0 )
+        if (min < 0 || max < 0 || min > 4.0 || max > 4.0)
             throw new IllegalArgumentException();
 
         return students.stream().filter(s -> s.getGpa() >= min).filter(s -> s.getGpa() <= max)
@@ -96,14 +149,16 @@ public class StudentRegistry {
     }
 
     /**
-     * find students using their emails' domain 
+     * find students using their emails' domain
+     * 
      * @param domain
      * @return
      */
     public List<Student> findStudentsByEmailDomain(String domain) {
-        if(domain == null )
-            throw new IllegalArgumentException() ; 
-        return students.stream().filter(s -> s.getEmail().split("@")[1].equalsIgnoreCase(domain)).collect(Collectors.toList());
+        if (domain == null)
+            throw new IllegalArgumentException();
+        return students.stream().filter(s -> s.getEmail().split("@")[1].equalsIgnoreCase(domain))
+                .collect(Collectors.toList());
     }
 
     /**
@@ -178,26 +233,28 @@ public class StudentRegistry {
     public int getStudentCount() {
         return students.size();
     }
+
     /**
-     * find students using their email address 
+     * find students using their email address
+     * 
      * @param email
      * @return
      */
-    public Student findStudentByEmail(String email){
-        if(email == null )
+    public Student findStudentByEmail(String email) {
+        if (email == null)
             throw new IllegalArgumentException();
-        Student res = null ;
+        Student res = null;
         for (Student student : students) {
-           if(student.getEmail().equalsIgnoreCase(email)){
-               res = student ; 
-               break ; 
-           }
-            
+            if (student.getEmail().equalsIgnoreCase(email)) {
+                res = student;
+                break;
+            }
+
         }
 
-        return res; 
+        return res;
     }
-    
+
     /**
      * Get average GPA
      */
@@ -210,7 +267,7 @@ public class StudentRegistry {
                 .average()
                 .orElse(0.0);
     }
-    
+
     /**
      * Clear all students
      */

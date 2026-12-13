@@ -36,6 +36,28 @@ public class StudentRegistryTest {
     }
 
     @Test
+    @DisplayName("test getting top N students")
+    public void testGetTopNStudent(){
+        registry.addStudent(student1);
+        registry.addStudent(student2);
+        registry.addStudent(student3);
+        assertThrows(IllegalArgumentException.class, ()->registry.getTopStudents(-1));
+        assertThrows(IllegalArgumentException.class, ()->registry.getTopStudents(10));
+        assertEquals(registry.getAllStudentsSortedByGpa(), registry.getTopStudents(3));
+    }
+
+    @Test
+    @DisplayName("test percentile calculations")
+    public void testPercentileStudents(){
+        registry.addStudent(student1);
+        registry.addStudent(student2);
+        registry.addStudent(student3);
+        assertEquals(Arrays.asList(student1, student2, student3), registry.getStudentsByFPAPercentile(0));
+        assertEquals(Arrays.asList(student1, student2, student3), registry.getStudentsByFPAPercentile(50));
+        assertEquals(Arrays.asList(), registry.getStudentsByFPAPercentile(100));
+    }
+
+    @Test
     @DisplayName("test finding students by email")
     public void testFindStudentsByEmail() {
         registry.addStudent(student1);
