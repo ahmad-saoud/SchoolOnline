@@ -1,5 +1,7 @@
 package com.bootcamp.onlineschool.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -15,6 +17,8 @@ public class Course {
     private String instructor;
     private int maxStudents;
     private int enrolledStudents;
+    private int maxCapacity  ; 
+    private List<Student> waitingList ; 
     
     public Course(String courseId, String courseName, int credits, String instructor, int maxStudents) {
         this.courseId = courseId;
@@ -23,6 +27,8 @@ public class Course {
         this.instructor = instructor;
         this.maxStudents = maxStudents;
         this.enrolledStudents = 0;
+        this.maxCapacity = 30 ;
+        this.waitingList = new ArrayList<>();
     }
     
     public String getCourseId() {
@@ -56,9 +62,24 @@ public class Course {
     public boolean isFull() {
         return enrolledStudents >= maxStudents;
     }
-    
+
+    public boolean isWaitListFull(){
+        return this.waitingList.size() == 30 ;
+    }
+
+    public void addToWaitList(Student s ){
+        if(s == null )
+            throw new IllegalArgumentException("null is not allowd");
+
+        if(isWaitListFull())
+            throw new IllegalArgumentException("course is full");
+
+        this.waitingList.add(s);
+    }
+
     public boolean enrollStudent() {
         if (isFull()) {
+            
             return false;
         }
         enrolledStudents++;
@@ -76,6 +97,8 @@ public class Course {
     public void setInstructor(String instructor) {
         this.instructor = instructor;
     }
+
+
     
     @Override
     public String toString() {
